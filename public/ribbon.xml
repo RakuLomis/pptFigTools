@@ -1,0 +1,19 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui" onLoad="ribbon.OnAddinLoad">
+  <ribbon startFromScratch="false">
+    <tabs>
+      <tab id="figToolsTab" label="图元吸附">
+        <group id="figToolsGroup" label="圆心与圆周等分点">
+          <button
+            id="btnOpenFigTools"
+            label="打开吸附画板"
+            onAction="ribbon.OnAction"
+            getEnabled="ribbon.OnGetEnabled"
+            getImage="ribbon.GetImage"
+            visible="true"
+            size="large"
+          />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

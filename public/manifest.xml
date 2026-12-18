@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<JsPlugin>
+  <ApiVersion>1.0.0</ApiVersion>
+  <Name>pptFigTools</Name>
+  <Description>直线端点吸附圆心与圆周 12 等分点的 WPS 演示画板</Description>
+</JsPlugin>

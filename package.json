@@ -1,0 +1,26 @@
+{
+  "name": "pptFigTools",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WPS 演示图元吸附画板：直线端点吸附圆心与圆周 12 等分点",
+  "addonType": "wpp",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^3.2.7",
+    "wpp-jsapi-declare": "^1.2.0",
+    "wpsjs": "^2.2.3"
+  }
+}
