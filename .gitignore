@@ -1,0 +1,16 @@
+# Local planning documents (not uploaded)
+/plan/
+
+# Dependencies and build outputs
+node_modules/
+dist/
+coverage/
+
+# Environment and logs
+.env
+.env.*
+*.log
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
