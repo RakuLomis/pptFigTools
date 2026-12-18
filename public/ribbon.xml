@@ -9,6 +9,7 @@
             onAction="ribbon.OnAction"
             getEnabled="ribbon.OnGetEnabled"
             getImage="ribbon.GetImage"
+            getVisible="ribbon.OnGetVisible"
             visible="true"
             size="large"
           />

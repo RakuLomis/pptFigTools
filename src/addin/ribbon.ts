@@ -1,14 +1,14 @@
+import { getWpsApp } from '../wps/app';
 import type { WpsApplication, WpsTaskPane } from '../wps/types';
 
 const TASKPANE_KEY = 'pptFigTools.taskpaneId';
 
 function getApp(): WpsApplication | undefined {
-  return window.Application;
+  return getWpsApp();
 }
 
-function getBaseUrl(): string {
-  const href = window.location.href.split('#')[0].split('?')[0];
-  return href.slice(0, href.lastIndexOf('/') + 1);
+function getTaskPaneUrl(): string {
+  return new URL('taskpane.html', window.location.href).toString();
 }
 
 function toggleTaskPane(): void {
@@ -32,8 +32,13 @@ function toggleTaskPane(): void {
     }
   }
 
-  const pane: WpsTaskPane = app.CreateTaskPane(`${getBaseUrl()}taskpane.html`);
+  const pane: WpsTaskPane = app.CreateTaskPane(getTaskPaneUrl(), '图元吸附画板');
   storage.setItem(TASKPANE_KEY, pane.ID);
+  try {
+    pane.DockPosition = app.Enum?.msoCTPDockPositionRight ?? 2;
+  } catch {
+    // 老版本不支持设置停靠位置时保持默认位置。
+  }
   pane.Visible = true;
 }
 
@@ -54,6 +59,10 @@ const ribbon = {
   },
 
   OnGetEnabled(_control: { Id: string }): boolean {
+    return true;
+  },
+
+  OnGetVisible(_control: { Id: string }): boolean {
     return true;
   },
 

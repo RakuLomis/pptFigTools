@@ -22,8 +22,14 @@ export interface WpsShape {
   HorizontalFlip?: boolean;
   VerticalFlip?: boolean;
   Tags: WpsTags;
-  Line?: unknown;
-  Fill?: unknown;
+  Line?: {
+    Visible?: number;
+    ForeColor?: { RGB: number };
+    Weight?: number;
+  };
+  Fill?: {
+    Visible?: number;
+  };
   Delete(): void;
   Flip?: (cmd: number) => void;
 }
@@ -37,6 +43,8 @@ export interface WpsShapes {
 
 export interface WpsSlide {
   SlideID: number;
+  SlideIndex?: number;
+  Name?: string;
   Shapes: WpsShapes;
 }
 
@@ -56,6 +64,7 @@ export interface WpsPageSetup {
 
 export interface WpsPresentation {
   Name: string;
+  FullName?: string;
   PageSetup: WpsPageSetup;
   Slides: { Count: number; Item(index: number): WpsSlide };
 }
@@ -64,6 +73,7 @@ export interface WpsTaskPane {
   ID: string;
   Visible: boolean;
   DockPosition?: number;
+  Navigate?: (url: string) => void;
 }
 
 export interface WpsPluginStorage {
@@ -76,7 +86,7 @@ export interface WpsApplication {
   ActiveWindow?: WpsWindow;
   PluginStorage: WpsPluginStorage;
   ribbonUI?: { InvalidateControl(id: string): void };
-  CreateTaskPane(url: string): WpsTaskPane;
+  CreateTaskPane(url: string, title?: string): WpsTaskPane;
   GetTaskPane(id: string): WpsTaskPane;
   Enum?: Record<string, number>;
 }
@@ -84,10 +94,14 @@ export interface WpsApplication {
 declare global {
   interface Window {
     Application?: WpsApplication;
+    wps?: {
+      WpsApplication?: () => WpsApplication | undefined;
+    };
     ribbon?: {
       OnAddinLoad(ribbonUI: unknown): boolean;
       OnAction(control: { Id: string }): boolean;
       OnGetEnabled(control: { Id: string }): boolean;
+      OnGetVisible(control: { Id: string }): boolean;
       GetImage(control: { Id: string }): string;
     };
   }
