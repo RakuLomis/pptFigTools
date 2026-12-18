@@ -50,6 +50,8 @@ export class SceneStore {
   objects: SceneObject[] = [];
   /** 对象 ID -> 幻灯片形状 ID。用于把画板编辑同步回已插入的形状。 */
   links: Record<string, string> = {};
+  /** 最近一次从幻灯片加载/成功应用时的图形快照，用于判断是否有未同步修改。 */
+  syncedSnapshot: SceneObject[] = [];
   selection = new Set<string>();
 
   private undoStack: SceneObject[][] = [];
@@ -64,6 +66,7 @@ export class SceneStore {
     this.references = payload.references.map((circle) => ({ ...circle }));
     this.objects = cloneObjects(payload.objects);
     this.links = { ...payload.links };
+    this.syncedSnapshot = cloneObjects(payload.objects);
     this.selection.clear();
     this.undoStack = [];
     this.redoStack = [];
@@ -112,10 +115,29 @@ export class SceneStore {
 
   /** 尚未写入幻灯片的图形 + 已在幻灯片中但画板已删除的形状数量。 */
   get unsyncedCount(): number {
-    const existingIds = new Set(this.objects.map((object) => object.id));
-    const unlinkedObjects = this.objects.filter((object) => !this.links[object.id]).length;
-    const orphanLinks = Object.keys(this.links).filter((id) => !existingIds.has(id)).length;
-    return unlinkedObjects + orphanLinks;
+    const syncedById = new Map(this.syncedSnapshot.map((object) => [object.id, object]));
+    const currentIds = new Set<string>();
+    let count = 0;
+    for (const object of this.objects) {
+      currentIds.add(object.id);
+      const synced = syncedById.get(object.id);
+      if (
+        !this.links[object.id] ||
+        !synced ||
+        JSON.stringify(object) !== JSON.stringify(synced)
+      ) {
+        count += 1;
+      }
+    }
+    for (const object of this.syncedSnapshot) {
+      if (!currentIds.has(object.id)) count += 1;
+    }
+    return count;
+  }
+
+  /** 一次完整同步成功后调用。 */
+  markSynced(): void {
+    this.syncedSnapshot = cloneObjects(this.objects);
   }
 
   snapshot(): SceneObject[] {

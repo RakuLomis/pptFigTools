@@ -65,6 +65,7 @@ describe('geometry helpers', () => {
   });
 
   it('hit tests objects with tolerance', () => {
+    expect(hitTestObject(circle, { x: 200, y: 150 }, 4)).toBe(true);
     expect(hitTestObject(circle, { x: 303, y: 150 }, 4)).toBe(true);
     expect(hitTestObject(circle, { x: 305, y: 150 }, 4)).toBe(false);
     const line = { id: 'l1', kind: 'line' as const, start: { x: 0, y: 0 }, end: { x: 100, y: 100 } };

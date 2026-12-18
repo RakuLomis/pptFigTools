@@ -120,11 +120,26 @@ export function distanceToCircleOutline(circle: SnapCircle, point: Point): numbe
   return Math.abs(q - 1) * Math.hypot(local.x, local.y) / q;
 }
 
+export function pointInsideCircle(
+  circle: SnapCircle,
+  point: Point,
+  tolerance = 0,
+): boolean {
+  const local = slideToCircleLocal(circle, point);
+  const rx = circle.rx + tolerance;
+  const ry = circle.ry + tolerance;
+  if (rx <= EPSILON || ry <= EPSILON) return false;
+  return (local.x * local.x) / (rx * rx) + (local.y * local.y) / (ry * ry) <= 1 + EPSILON;
+}
+
 export function hitTestObject(object: SceneObject, point: Point, tolerance: number): boolean {
   if (object.kind === 'line') {
     return distancePointToSegment(point, object.start, object.end) <= tolerance;
   }
-  return distanceToCircleOutline(object, point) <= tolerance;
+  return (
+    pointInsideCircle(object, point, tolerance) ||
+    distanceToCircleOutline(object, point) <= tolerance
+  );
 }
 
 export function translateObject<T extends SceneObject>(object: T, dx: number, dy: number): T {

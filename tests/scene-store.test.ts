@@ -63,7 +63,7 @@ describe('SceneStore', () => {
     const removed = store.removeSelected();
     expect(removed.map((object) => object.id)).toEqual(['l1']);
     expect(store.objects.map((object) => object.id)).toEqual(['c1']);
-    expect(store.unsyncedCount).toBe(0);
+    expect(store.unsyncedCount).toBe(1);
     store.undo();
     expect(store.objects.map((object) => object.id)).toEqual(['c1', 'l1']);
     expect(store.selection.size).toBe(0);
@@ -133,5 +133,20 @@ describe('SceneStore', () => {
     expect(() => store.beginTransaction()).toThrow();
     expect(() => store.change(() => undefined)).toThrow();
     store.cancelTransaction();
+  });
+
+  it('tracks unsynced geometry changes until markSynced is called', () => {
+    const store = createStore();
+    store.links.l1 = 'shape-2';
+    store.selectOnly('c1');
+    store.change(() => {
+      store.translateSelected(10, 0);
+    });
+    expect(store.unsyncedCount).toBe(1);
+    store.markSynced();
+    expect(store.unsyncedCount).toBe(0);
+    expect(store.objects[0]).toMatchObject({ cx: 110 });
+    store.undo();
+    expect(store.unsyncedCount).toBe(1);
   });
 });
