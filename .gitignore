@@ -8,6 +8,8 @@ coverage/
 wps-addon-build/
 wps-addon-publish/
 .debugTemp/
+test-results/
+playwright-report/
 
 # Environment and logs
 .env
