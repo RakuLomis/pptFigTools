@@ -468,3 +468,33 @@ button {
     min-height: 140px;
   }
 }
+
+@media (max-width: 300px) {
+  .tool-btn {
+    width: 30px;
+    padding: 0;
+  }
+
+  .tool-btn span {
+    display: none;
+  }
+
+  .brand-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand-text h1 {
+    font-size: 14px;
+  }
+
+  .actionbar {
+    gap: 6px;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .primary-btn {
+    padding: 7px 8px;
+  }
+}

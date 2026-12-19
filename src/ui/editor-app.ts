@@ -6,6 +6,7 @@ import { createHost } from '../hosts';
 import type { HostAdapter } from '../hosts/types';
 import { renderScene, type PreviewState } from './canvas-renderer';
 import { computeViewport, screenToSlide, type Viewport } from './viewport';
+import { devReport } from '../dev/report';
 
 type Tool = 'select' | 'line' | 'circle';
 
@@ -381,6 +382,17 @@ export class EditorApp {
       this.activeSnap = null;
       this.resizeCanvas();
       this.updateUi();
+      devReport('editor-loaded', {
+        host: this.host.kind,
+        slideTitle: this.store.slideTitle,
+        slideId: this.store.slideId,
+        objects: this.store.objects.length,
+        references: this.store.references.length,
+        links: Object.keys(this.store.links).length,
+        canvasWidth: Math.round(this.view.width),
+        canvasHeight: Math.round(this.view.height),
+        scale: Number(this.view.scale.toFixed(4)),
+      });
     } catch (error) {
       this.hostError = errorMessage(error);
       if (this.drag) {
@@ -392,6 +404,7 @@ export class EditorApp {
       this.preview = null;
       this.activeSnap = null;
       this.updateUi();
+      devReport('editor-load-failed', { host: this.host.kind, error: this.hostError });
     }
   }
 
@@ -431,8 +444,21 @@ export class EditorApp {
           'error',
         );
       }
+      devReport('editor-applied', {
+        host: this.host.kind,
+        created: result.created,
+        updated: result.updated,
+        deleted: result.deleted,
+        errors: result.errors.length,
+        errorSample: result.errors[0] ?? '',
+        unsynced: this.store.unsyncedCount,
+      });
     } catch (error) {
       this.showToast(`同步失败：${errorMessage(error)}`, 'error');
+      devReport('editor-apply-failed', {
+        host: this.host.kind,
+        error: errorMessage(error),
+      });
     }
     this.updateUi();
   }

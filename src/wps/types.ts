@@ -73,6 +73,8 @@ export interface WpsTaskPane {
   ID: string;
   Visible: boolean;
   DockPosition?: number;
+  Width?: number;
+  Height?: number;
   Navigate?: (url: string) => void;
 }
 
@@ -82,6 +84,8 @@ export interface WpsPluginStorage {
 }
 
 export interface WpsApplication {
+  Name?: string;
+  Version?: string;
   ActivePresentation?: WpsPresentation;
   ActiveWindow?: WpsWindow;
   PluginStorage: WpsPluginStorage;
